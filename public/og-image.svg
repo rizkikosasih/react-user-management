@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b132b"/>
+    </linearGradient>
+    <radialGradient id="cobaltAccent" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardSurface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#canvasBg)"/>
+  <rect width="1200" height="630" fill="url(#cobaltAccent)"/>
+
+  <g stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="120" y1="0" x2="120" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="660" y1="0" x2="660" y2="630"/>
+    <line x1="840" y1="0" x2="840" y2="630"/>
+    <line x1="1080" y1="0" x2="1080" y2="630"/>
+  </g>
+
+  <g transform="translate(120, 75)" filter="url(#cardShadow)">
+    <rect width="960" height="480" rx="24" fill="url(#cardSurface)" stroke="#334155" stroke-width="1.5"/>
+
+    <line x1="0" y1="74" x2="960" y2="74" stroke="#334155" stroke-opacity="0.85" stroke-width="1"/>
+
+    <rect x="44" y="21" width="32" height="32" rx="8" fill="#1d4ed8"/>
+    <path d="M60 28.5 L67.5 31.5 V37.2 C67.5 41.8 64.2 45.4 60 46.8 C55.8 45.4 52.5 41.8 52.5 37.2 V31.5 L60 28.5 Z" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M56.8 37.2 L59.1 39.5 L63.6 34.8" fill="none" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="90" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="#94a3b8">workspace-user-management</text>
+
+    <rect x="742" y="24" width="76" height="26" rx="13" fill="#1d4ed8" fill-opacity="0.22" stroke="#3b82f6" stroke-opacity="0.45"/>
+    <text x="780" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#93c5fd">ADMIN</text>
+
+    <rect x="830" y="24" width="86" height="26" rx="13" fill="#334155" fill-opacity="0.45" stroke="#475569" stroke-opacity="0.7"/>
+    <text x="873" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#cbd5e1">RBAC/FGAC</text>
+
+    <text x="44" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="700" fill="#f8fafc" letter-spacing="-1.2">User Management System</text>
+
+    <text x="44" y="196" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400" fill="#cbd5e1">Fullstack multi-repo RESTful API dan React SPA dengan autentikasi JWT,</text>
+    <text x="44" y="224" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400" fill="#cbd5e1">rotasi refresh token Redis, audit trail atomik, dan ekspor CSV streaming.</text>
+
+    <g transform="translate(44, 260)">
+      <rect x="0" y="0" width="268" height="72" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#60a5fa">react-user-management</text>
+      <text x="16" y="52" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">React 19 · Vite 7 · Tailwind 4</text>
+
+      <path d="M278 36 H296 M291 31 L296 36 L291 41" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="306" y="0" width="276" height="72" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="322" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#60a5fa">express-user-management</text>
+      <text x="322" y="52" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Express 4 · Prisma 5 · OpenAPI</text>
+
+      <path d="M592 36 H610 M605 31 L610 36 L605 41" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="620" y="0" width="252" height="72" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="636" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#60a5fa">MySQL 8 + Redis 8</text>
+      <text x="636" y="52" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8">Stored Proc · Session Cache</text>
+    </g>
+
+    <line x1="0" y1="368" x2="960" y2="368" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
+
+    <g transform="translate(44, 396)">
+      <rect x="0" y="0" width="94" height="36" rx="18" fill="#1e293b" stroke="#334155"/>
+      <text x="47" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">Express</text>
+
+      <rect x="106" y="0" width="118" height="36" rx="18" fill="#1d4ed8" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.45"/>
+      <text x="165" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#93c5fd">TypeScript</text>
+
+      <rect x="236" y="0" width="90" height="36" rx="18" fill="#1e293b" stroke="#334155"/>
+      <text x="281" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">Prisma</text>
+
+      <rect x="338" y="0" width="102" height="36" rx="18" fill="#1e293b" stroke="#334155"/>
+      <text x="389" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">MySQL 8</text>
+
+      <rect x="452" y="0" width="94" height="36" rx="18" fill="#1e293b" stroke="#334155"/>
+      <text x="499" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">Redis 8</text>
+
+      <rect x="558" y="0" width="102" height="36" rx="18" fill="#1d4ed8" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.45"/>
+      <text x="609" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#93c5fd">React 19</text>
+
+      <rect x="672" y="0" width="94" height="36" rx="18" fill="#1e293b" stroke="#334155"/>
+      <text x="719" y="23" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">Docker</text>
+    </g>
+  </g>
+</svg>

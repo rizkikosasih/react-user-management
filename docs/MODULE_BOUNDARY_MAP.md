@@ -1,6 +1,6 @@
 # Peta Batas Modul dan Navigasi (`MODULE_BOUNDARY_MAP.md`)
 
-Dokumen ini mendefinisikan struktur rute SPA, mekanisme guard Fine-Grained Access Control (FGAC), serta batas tanggung jawab dan ketergantungan antar direktori modul pada `react-technical-test`.
+Dokumen ini mendefinisikan struktur rute SPA, mekanisme guard Fine-Grained Access Control (FGAC), serta batas tanggung jawab dan ketergantungan antar direktori modul pada `react-user-management`.
 
 ## 1. Peta Rute dan Guard Navigasi
 
