@@ -1,6 +1,6 @@
-# Frontend SPA Manajemen Pengguna (`react-technical-test`)
+# Frontend SPA Manajemen Pengguna (`react-user-management`)
 
-Antarmuka web SPA berbasis React 19, TypeScript (`strict: true`, `noImplicitAny: true`), Vite 7, Tailwind CSS v4, React Router 7, dan TanStack Query 5 untuk autentikasi sesi berbasis cookie `HttpOnly` serta pengelolaan data pengguna terintegrasi dengan layanan [express-technical-test](../express-technical-test/README.md).
+Antarmuka web SPA berbasis React 19, TypeScript (`strict: true`, `noImplicitAny: true`), Vite 7, Tailwind CSS v4, React Router 7, dan TanStack Query 5 untuk autentikasi sesi berbasis cookie `HttpOnly` serta pengelolaan data pengguna terintegrasi dengan layanan [express-user-management](../express-user-management/README.md).
 
 ## Stack Teknologi dan Tooling
 
@@ -48,7 +48,7 @@ Pengelolaan sesi, otorisasi, dan konfirmasi mutasi bekerja dengan ketentuan beri
 ## Prasyarat dan Konfigurasi Lingkungan
 
 - Node.js 20 LTS (`>= 20.19.0`) dan npm.
-- Layanan backend `express-technical-test` berjalan pada `http://127.0.0.1:4040` untuk pengembangan host atau pada nama layanan `backend:4000` di jaringan Docker Compose.
+- Layanan backend `express-user-management` berjalan pada `http://127.0.0.1:4040` untuk pengembangan host atau pada nama layanan `backend:4000` di jaringan Docker Compose.
 
 Salin templat lingkungan untuk menjalankan aplikasi secara mandiri di host (berkas `.env` masuk ke `.gitignore` dan tidak di-commit ke repositori):
 
@@ -80,7 +80,7 @@ npm run build
 npm run preview
 ```
 
-Untuk orkestrasi bersama backend melalui Docker Compose dari direktori induk `workspace-technical-test`:
+Untuk orkestrasi bersama backend melalui Docker Compose dari direktori induk `workspace-user-management`:
 
 ```bash
 docker compose up -d
@@ -94,7 +94,7 @@ docker compose -f docker-compose.yml up -d --build
 
 ## Kualitas Kode, Audit Dependensi, Build, dan Pengujian
 
-Jalankan seluruh pemeriksaan berikut dari root direktori `react-technical-test`:
+Jalankan seluruh pemeriksaan berikut dari root direktori `react-user-management`:
 
 ```bash
 npm audit
@@ -120,4 +120,4 @@ Baseline hasil verifikasi aktual pada repositori ini:
 - [docs/MODULE_BOUNDARY_MAP.md](./docs/MODULE_BOUNDARY_MAP.md): peta rute SPA, guard FGAC, dan batas ketergantungan antar lapisan modul.
 - [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md): katalog kendala teknis frontend, proxy Nginx, toolchain Vite/Vitest, dan mitigasinya.
 - [../PRD.md](../PRD.md): spesifikasi kebutuhan produk fullstack lintas layanan.
-- [../express-technical-test/README.md](../express-technical-test/README.md): dokumentasi layanan backend API.
+- [../express-user-management/README.md](../express-user-management/README.md): dokumentasi layanan backend API.

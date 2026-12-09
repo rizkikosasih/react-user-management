@@ -1,6 +1,6 @@
 # Peta Manajemen State (`STATE_MANAGEMENT_MAP.md`)
 
-Dokumen ini memetakan pembagian lapisan state pada frontend `react-technical-test`, mencakup penyimpanan token memori, state global React Context, cache TanStack Query beserta aturan invalidasinya, state lokal formulir, dan alur refresh token.
+Dokumen ini memetakan pembagian lapisan state pada frontend `react-user-management`, mencakup penyimpanan token memori, state global React Context, cache TanStack Query beserta aturan invalidasinya, state lokal formulir, dan alur refresh token.
 
 ## 1. Pembagian Lapisan State
 

@@ -1,6 +1,6 @@
 # Katalog Kendala Teknis dan Mitigasi
 
-Dokumen ini mencatat perilaku teknis spesifik pada klien autentikasi SPA, manajemen state formulir, reverse proxy Nginx, Tailwind CSS v4, serta toolchain pengujian di `react-technical-test` beserta solusi yang diterapkan pada kode sumber.
+Dokumen ini mencatat perilaku teknis spesifik pada klien autentikasi SPA, manajemen state formulir, reverse proxy Nginx, Tailwind CSS v4, serta toolchain pengujian di `react-user-management` beserta solusi yang diterapkan pada kode sumber.
 
 ## 1. Refresh Token Ganda pada `<React.StrictMode>` dan Permintaan Paralel
 

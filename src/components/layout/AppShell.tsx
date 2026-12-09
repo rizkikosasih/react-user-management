@@ -22,7 +22,7 @@ function BrandMark() {
       <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent-soft text-accent-hover">
         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
       </div>
-      <span className="text-sm font-semibold tracking-tight text-ink">Panel Pengguna</span>
+      <span className="text-sm font-semibold tracking-tight text-ink">User Management System</span>
     </div>
   );
 }

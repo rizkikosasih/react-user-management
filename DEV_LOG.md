@@ -1,10 +1,10 @@
 # Log Pengembangan Harian (`DEV_LOG.md`)
 
-Catatan aktivitas teknis harian untuk repositori `react-technical-test` pada bulan aktif (Desember 2026).
+Catatan aktivitas teknis harian untuk repositori `react-user-management` pada bulan aktif (Desember 2026).
 
 ## 2026-12-10
 
-Branch aktif: `feat/implementasi-frontend-technical-test`
+Branch aktif: `feat/implementasi-frontend-user-management`
 
 ### Fondasi Proyek, Sistem Styling Tailwind CSS v4, dan Komponen UI
 
@@ -42,7 +42,7 @@ Branch aktif: `feat/implementasi-frontend-technical-test`
 
 ### Dialog Konfirmasi Mutasi, Strict Conditional Rendering, Kebijakan Kata Sandi, dan Pemulihan Soft-Deleted
 
-Branch aktif: `feat/implementasi-frontend-technical-test`
+Branch aktif: `feat/implementasi-frontend-user-management`
 
 - Menambahkan komponen primitif [ConfirmDialog.tsx](./src/components/ui/ConfirmDialog.tsx) (diekspor lewat [src/components/ui/index.ts](./src/components/ui/index.ts)) sebagai lapisan konfirmasi ganda sebelum eksekusi mutasi pada [CreateUserDrawer.tsx](./src/components/users/CreateUserDrawer.tsx) (`Konfirmasi Tambah Pengguna`), [ProfileEditForm.tsx](./src/components/users/ProfileEditForm.tsx) (`Konfirmasi Perubahan Profil`), [PasswordChangeForm.tsx](./src/components/users/PasswordChangeForm.tsx) (`Konfirmasi Ubah Kata Sandi`), serta konfirmasi pemulihan pengguna pada [UsersDashboardPage.tsx](./src/pages/UsersDashboardPage.tsx) (`Konfirmasi Pulihkan Pengguna`), dan memperjelas keterangan soft delete pada [DeleteUserModal.tsx](./src/components/users/DeleteUserModal.tsx).
 - Menerapkan strict conditional rendering pada komponen fitur ([UserTable.tsx](./src/components/users/UserTable.tsx), [UserFilterBar.tsx](./src/components/users/UserFilterBar.tsx), [ProfileEditForm.tsx](./src/components/users/ProfileEditForm.tsx), [UsersDashboardPage.tsx](./src/pages/UsersDashboardPage.tsx), [UserDetailPage.tsx](./src/pages/UserDetailPage.tsx)) serta [permissions.ts](./src/config/permissions.ts) (`users:restore:any`, `canDeleteUser(actor, targetId, deletedAt)`, `canRestoreUser(actor, targetUser)`) sehingga elemen yang tidak diizinkan atau tidak relevan tidak dimuat ke DOM.
@@ -50,3 +50,12 @@ Branch aktif: `feat/implementasi-frontend-technical-test`
 - Menambahkan dukungan status pengguna (`UserStatusFilter`: `active`, `deleted`, `all`) dan alur pemulihan akun pada [user.ts](./src/types/user.ts), [user.service.ts](./src/services/user.service.ts) (`restoreUser`), [useUsersQueries.ts](./src/hooks/useUsersQueries.ts) (`useRestoreUser`), filter `Status` pada `UserFilterBar`, serta kolom `Status` dan aksi `Pulihkan` pada `UserTable`.
 - Memperbarui unit test (`tests/unit/permissions.test.ts`, `tests/unit/schemas-and-utils.test.ts`) dan integration test (`tests/integration/users-crud.test.tsx`, `tests/integration/users-dashboard.test.tsx`), serta memverifikasi lulus penuh: `npm audit` dan `npm audit --omit=dev` (`0 vulnerabilities`), `typecheck`, `lint`, `format`, `vite build`, dan `npm run test:coverage` (`8` berkas uji, `64` pengujian lulus; `Statements` `94.24%`, `Branches` `84.47%`, `Functions` `97.61%`, `Lines` `94.18%`).
 - Menyelaraskan [README.md](./README.md), [docs/STATE_MANAGEMENT_MAP.md](./docs/STATE_MANAGEMENT_MAP.md), [docs/MODULE_BOUNDARY_MAP.md](./docs/MODULE_BOUNDARY_MAP.md), dan [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md).
+
+### Penamaan Ulang Identitas Aplikasi, Branding, dan Aset Open Graph
+
+Branch aktif: `chore/rename-frontend-user-management`
+
+- Mengubah identitas paket pada [package.json](./package.json) dan [package-lock.json](./package-lock.json) dari `frontend` menjadi `react-user-management` tanpa mengubah daftar maupun versi dependensi.
+- Menyelaraskan judul dokumen HTML pada [index.html](./index.html), merek navigasi pada [src/components/layout/AppShell.tsx](./src/components/layout/AppShell.tsx), serta lockup merek pada [src/pages/LoginPage.tsx](./src/pages/LoginPage.tsx) menjadi `User Management System` dengan tetap mempertahankan heading login untuk seluruh integration test.
+- Menambahkan aset vektor [public/og-image.svg](./public/og-image.svg) (`1200x630` dengan area pusat `960px` untuk rasio `16:10`) beserta meta tag Open Graph dan Twitter Card pada [index.html](./index.html) tanpa ketergantungan font CDN eksternal.
+- Menyelaraskan dokumentasi pada [README.md](./README.md), [docs/STATE_MANAGEMENT_MAP.md](./docs/STATE_MANAGEMENT_MAP.md), [docs/MODULE_BOUNDARY_MAP.md](./docs/MODULE_BOUNDARY_MAP.md), dan [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md) ke domain `react-user-management`, `express-user-management`, dan `workspace-user-management`.
