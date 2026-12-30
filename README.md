@@ -1,21 +1,25 @@
 # Frontend SPA Manajemen Pengguna (`react-user-management`)
 
-Antarmuka web SPA berbasis React 19, TypeScript (`strict: true`, `noImplicitAny: true`), Vite 7, Tailwind CSS v4, React Router 7, dan TanStack Query 5 untuk autentikasi sesi berbasis cookie `HttpOnly` serta pengelolaan data pengguna terintegrasi dengan layanan [express-user-management](../express-user-management/README.md).
+[![Status CI](https://github.com/rizkikosasih/react-user-management/actions/workflows/ci.yml/badge.svg)](https://github.com/rizkikosasih/react-user-management/actions/workflows/ci.yml)
 
-## Stack Teknologi dan Tooling
+![Pratinjau aplikasi manajemen pengguna](./public/og-image.png)
+
+Aplikasi web untuk mengelola pengguna dan sesi. Frontend terhubung ke layanan [express-user-management](../express-user-management/README.md) dan memakai cookie `HttpOnly` untuk refresh sesi.
+
+## Teknologi
 
 | Komponen | Teknologi dan Versi | Peran |
 | :--- | :--- | :--- |
-| Runtime | Node.js 20 LTS (`>= 20.19.0`, image `node:20-alpine3.21`) | Lingkungan pengembangan, build aset statis, dan pengujian |
-| UI Framework | React `^19.3.1` dan React DOM `^19.3.1` | Antarmuka komponen fungsional dan manajemen DOM |
-| Bahasa dan Tipe | TypeScript `^5.9.3` (`strict: true`, `noImplicitAny: true`) | Pengecekan tipe statis ketat tanpa tipe `any` |
-| Bundler dan CSS | Vite `^7.3.8`, `@vitejs/plugin-react` `^5.2.0`, `@tailwindcss/vite` `^4.3.5`, Tailwind CSS `^4.3.5` | Dev server HMR, bundel produksi, dan styling v4 tanpa `daisyui`, `postcss`, serta `autoprefixer` |
-| Routing dan Server State | `react-router-dom` `^7.18.7` dan `@tanstack/react-query` `^5.108.7` | Navigasi rute SPA, guard peran, caching kueri, dan invalidasi mutasi |
-| Formulir dan Validasi | `react-hook-form` `^7.93.0`, `@hookform/resolvers` `^5.9.2`, `zod` `^4.6.7` | Pengelolaan form, validasi skema klien selaras backend, dan pemetaan galat server |
-| Ikon dan Tipografi | `lucide-react` `^1.89.0`, `@fontsource/ibm-plex-sans` `^5.3.1`, `@fontsource/jetbrains-mono` `^5.3.1` | Ikon vektor dan aset font lokal tanpa ketergantungan CDN eksternal |
-| Pengujian dan Cakupan | Vitest `^4.1.12`, `@vitest/coverage-v8` `^4.1.12`, `@testing-library/react` `^16.3.3`, `@testing-library/dom` `^10.4.2`, `@testing-library/user-event` `^14.6.14`, `@testing-library/jest-dom` `6.9.1`, `jsdom` `^27.4.0` | Unit test, integration test DOM, dan laporan cakupan V8 minimal `80%` |
-| Linter dan Formatter | ESLint `^10.16.0` Flat Config ([eslint.config.mjs](./eslint.config.mjs)) dan Prettier `^3.10.2` | Pemeriksaan statis (`@eslint/js` `^10.0.1`, `typescript-eslint` `^8.75.0`, `eslint-plugin-react-hooks` `^7.1.1`, `eslint-plugin-react-refresh` `^0.5.8`, `eslint-config-prettier` `^10.2.0`, `globals` `^17.15.0`) dan format kode |
-| Server Produksi | Nginx `nginx/nginx-unprivileged:1.30.9-alpine3.24` (UID `101`, [nginx.conf](./nginx.conf)) | Penyajian aset SPA statis dan reverse proxy `/api/` ke container backend |
+| Runtime | Node.js 24 | Pengembangan, build, dan pengujian |
+| Antarmuka | React 19 dan React DOM 19 | Komponen dan rendering antarmuka |
+| Bahasa | TypeScript 6 (`strict: true`, `noImplicitAny: true`) | Pemeriksaan tipe statis |
+| Bundler dan CSS | Vite 8, `@vitejs/plugin-react` 6, Tailwind CSS 4, dan `@tailwindcss/vite` 4 | Dev server, bundel produksi, dan gaya antarmuka |
+| Rute dan data server | `react-router-dom` 7 dan `@tanstack/react-query` 5 | Navigasi, guard peran, dan cache kueri |
+| Formulir dan validasi | `react-hook-form` 7, `@hookform/resolvers` 7, dan `zod` 4 | Validasi formulir dan pemetaan galat server |
+| Ikon dan font | `lucide-react` 1, `@fontsource/ibm-plex-sans` 6, dan `@fontsource/jetbrains-mono` 6 | Ikon vektor dan font lokal |
+| Pengujian | Vitest 5, `@vitest/coverage-v8` 5, `jsdom` 31, `@testing-library/react` 16, `@testing-library/dom` 10, `@testing-library/user-event` 14, dan `@testing-library/jest-dom` 8 | Tes unit, tes integrasi DOM, dan cakupan |
+| Lint dan format | ESLint 10 ([eslint.config.mjs](./eslint.config.mjs)), `typescript-eslint` 8, dan Prettier 3 | Pemeriksaan statis dan format kode |
+| Server produksi | Nginx 1 ([nginx.conf](./nginx.conf)) | Aset statis SPA dan reverse proxy `/api/` ke backend |
 
 ## Arsitektur Modul, Sesi Memori, dan Otorisasi FGAC
 
@@ -35,19 +39,17 @@ Susunan direktori inti di dalam `src/`:
 - `src/config/`: normalisasi `VITE_API_BASE_URL` ([env.ts](./src/config/env.ts)) dan matriks izin Fine-Grained Access Control ([permissions.ts](./src/config/permissions.ts)).
 - `src/types/`: definisi kontrak tipe respons dan payload API (`api.ts`, `auth.ts`, `user.ts`).
 - `src/schemas/`: validasi Zod v4 untuk login, CRUD pengguna, kebijakan kompleksitas kata sandi (`password-policy.ts`), hapus lunak, dan validasi rentang tanggal (`validateDateRangeFilter`).
-- `src/services/`: penyimpanan token murni di memori ([token-store.ts](./src/services/token-store.ts)), klien `fetch` dengan single-flight refresh mutex ([http-client.ts](./src/services/http-client.ts)), serta layanan domain `auth.service.ts` dan `user.service.ts`.
-- `src/contexts/` dan `src/hooks/`: state sesi global (`AuthContext`), antrean notifikasi (`ToastContext`), `useDebouncedValue`, dan hook kueri/mutasi `useUsersQueries` (termasuk `useRestoreUser`).
-- `src/components/` dan `src/pages/`: 14 primitif UI modular (`src/components/ui/`, termasuk `ConfirmDialog`), kerangka tata letak & guard rute (`src/components/layout/`), komponen domain pengguna (`src/components/users/`, termasuk `PasswordPolicyChecklist`), serta empat halaman (`LoginPage`, `UsersDashboardPage`, `UserDetailPage`, `NotFoundPage`).
+- `src/services/`: penyimpanan token di memori ([token-store.ts](./src/services/token-store.ts)), klien `fetch` ([http-client.ts](./src/services/http-client.ts)), serta layanan `auth.service.ts` dan `user.service.ts`.
+- `src/contexts/` dan `src/hooks/`: sesi global (`AuthContext`), notifikasi (`ToastContext`), jeda pencarian (`useDebouncedValue`), serta hook kueri dan mutasi (`useUsersQueries`).
+- `src/components/` dan `src/pages/`: primitif UI, tata letak, guard rute, komponen pengguna, dan halaman login, dasbor, detail pengguna, serta rute tidak ditemukan.
 
-Pengelolaan sesi, otorisasi, dan konfirmasi mutasi bekerja dengan ketentuan berikut:
-
-- **Penyimpanan Token di Memori:** `accessToken` dan `expiredAt` disimpan hanya pada variabel modul JavaScript di `token-store.ts` tanpa menyentuh `localStorage` atau `sessionStorage`. Refresh token dikelola oleh backend lewat cookie `HttpOnly` dengan opsi `credentials: 'include'`, disertai pemulihan sesi otomatis saat reload, single-flight refresh mutex untuk permintaan paralel `401`, dan refresh proaktif 2 menit sebelum `expiredAt`.
-- **Otorisasi FGAC dan Strict Conditional Rendering:** Peran `admin` memperoleh menu dan kontrol manajemen pengguna (ringkasan aktif, pencarian debounced 400ms, filter peran, filter status `Aktif` / `Terhapus` / `Semua`, filter rentang tanggal, pengurutan kolom `aria-sort`, paginasi, ekspor CSV streaming, buat pengguna, ubah profil termasuk `role`, ubah kata sandi, hapus lunak akun lain dengan verifikasi `confirm_password`, serta pemulihan pengguna terhapus lunak melalui `Pulihkan`). Peran `user` diarahkan otomatis ke `/profile`. Seluruh elemen yang tidak berizin atau tidak berlaku pada baris target tidak dirender ke DOM sama sekali (`Hapus` untuk akun sendiri/terhapus, `Detail` untuk baris terhapus, `Pulihkan` bagi non-admin/akun aktif, kolom `Aksi` bila tidak ada aksi pada seluruh baris, baris tombol aksi filter bila kosong, maupun formulir edit tanpa izin).
-- **Kebijakan Kompleksitas Kata Sandi dan Dialog Konfirmasi:** Pembuatan akun (`CreateUserDrawer`) dan pengubahan kata sandi (`PasswordChangeForm`) menerapkan `strongPasswordSchema` (8 sampai 100 karakter serta minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 simbol) dilengkapi daftar periksa waktu nyata (`PasswordPolicyChecklist`), sementara formulir login dan konfirmasi hapus tetap mendukung kata sandi akun lama/seeder. Seluruh aksi mutasi data (`CreateUserDrawer`, `ProfileEditForm`, `PasswordChangeForm`, `DeleteUserModal`, dan aksi `Pulihkan`) melewati dialog konfirmasi sebelum mengeksekusi permintaan API.
+- **Sesi:** Token akses dan waktu kedaluwarsa hanya disimpan di memori. Cookie `HttpOnly` dikirim dengan `credentials: 'include'` saat sesi dipulihkan pada pemuatan halaman, menjelang kedaluwarsa, atau setelah permintaan menerima `401`. Mutex berbagi permintaan refresh dalam satu tab; Web Locks mengurutkan refresh antar-tab jika tersedia. Batas waktu tiap permintaan refresh adalah 15 detik.
+- **FGAC:** `admin` dapat menelusuri, memfilter, mengurutkan, dan mengekspor data pengguna ke CSV, serta mengelola akun sesuai izin. `user` diarahkan ke `/profile`. Kontrol yang tidak diizinkan atau tidak berlaku pada akun target tidak dirender.
+- **Kata sandi dan konfirmasi:** Pembuatan akun dan perubahan kata sandi memakai aturan 8-100 karakter dengan minimal satu huruf besar, huruf kecil, angka, dan simbol. Login dan konfirmasi hapus tetap menerima kata sandi akun lama. Pembuatan akun, perubahan profil atau kata sandi, penghapusan lunak, dan pemulihan memerlukan konfirmasi sebelum permintaan API dikirim.
 
 ## Prasyarat dan Konfigurasi Lingkungan
 
-- Node.js 20 LTS (`>= 20.19.0`) dan npm.
+- Node.js 24 (`>=24.15.0`) dan npm.
 - Layanan backend `express-user-management` berjalan pada `http://127.0.0.1:4040` untuk pengembangan host atau pada nama layanan `backend:4000` di jaringan Docker Compose.
 
 Salin templat lingkungan untuk menjalankan aplikasi secara mandiri di host (berkas `.env` masuk ke `.gitignore` dan tidak di-commit ke repositori):
@@ -86,7 +88,9 @@ Untuk orkestrasi bersama backend melalui Docker Compose dari direktori induk `wo
 docker compose up -d
 ```
 
-Perintah di atas memakai [../docker-compose.override.yml](../docker-compose.override.yml) dan [Dockerfile.dev](./Dockerfile.dev) untuk mode pengembangan hot-reload pada port container `3000` yang terpetakan ke `127.0.0.1:3040`. Untuk menjalankan image produksi berbasis multi-stage build `node:20-alpine3.21` menuju `nginx/nginx-unprivileged:1.30.9-alpine3.24` (user non-root UID `101`, listen port `3000`, `HEALTHCHECK` ke `/healthz`, reverse proxy `/api/` ke `http://backend:4000`, serta `proxy_buffering off` pada `/api/v1/users/export`):
+Mode pengembangan memakai [docker-compose.override.yml](../docker-compose.override.yml) dan [Dockerfile.dev](./Dockerfile.dev) dengan hot reload di `127.0.0.1:3040`. Pada mode produksi, [Dockerfile](./Dockerfile) memakai image `node:24-alpine3.24` untuk build dan Nginx non-root (UID `101`, port container `3000`) untuk menyajikan aplikasi. Nginx memeriksa `/healthz`, meneruskan `/api/` ke `http://backend:4000`, dan menonaktifkan buffering pada jalur ekspor CSV.
+
+Jalankan mode produksi dari direktori induk yang sama:
 
 ```bash
 docker compose -f docker-compose.yml up -d --build
@@ -106,18 +110,8 @@ npm run build
 npm run test:coverage
 ```
 
-Baseline hasil verifikasi aktual pada repositori ini:
+[vitest.config.ts](./vitest.config.ts) menetapkan ambang cakupan 80% untuk pernyataan, cabang, fungsi, dan baris.
 
-- `npm audit` dan `npm audit --omit=dev`: keluar dengan status `0` dan `0 vulnerabilities`.
-- `npm run typecheck`, `npm run lint`, `npm run format`, dan `npm run build`: seluruh pemeriksaan lulus tanpa galat.
-- `npm run test:coverage`: `8` berkas uji (`64` pengujian lulus pada `tests/unit/` dan `tests/integration/`) dengan cakupan V8 Statements `94.24%`, Branches `84.47%`, Functions `97.61%`, dan Lines `94.18%` (melebihi ambang minimal `80%` di [vitest.config.ts](./vitest.config.ts)).
-- Skrip pendukung tambahan di [package.json](./package.json): `npm run lint:fix`, `npm run format:fix`, dan `npm test` (berkas `*.md` dikecualikan lewat [.prettierignore](./.prettierignore)).
+[CI](./.github/workflows/ci.yml) menjalankan pemeriksaan `verifikasi` pada pull request dan push ke `main`: lint, format, pemeriksaan tipe, tes dengan cakupan, build aplikasi, audit paket produksi pada tingkat `high` ke atas, dan build image. [Audit mingguan](./.github/workflows/audit.yml) memeriksa seluruh dependensi, termasuk dependensi pengembangan, dan melaporkan hasil secara terpisah dari CI.
 
-## Dokumentasi Terkait
-
-- [DEV_LOG.md](./DEV_LOG.md): catatan aktivitas teknis harian bulan aktif.
-- [docs/STATE_MANAGEMENT_MAP.md](./docs/STATE_MANAGEMENT_MAP.md): pemetaan penyimpanan token memori, state global Auth/Toast, cache TanStack Query, dan alur refresh token.
-- [docs/MODULE_BOUNDARY_MAP.md](./docs/MODULE_BOUNDARY_MAP.md): peta rute SPA, guard FGAC, dan batas ketergantungan antar lapisan modul.
-- [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md): katalog kendala teknis frontend, proxy Nginx, toolchain Vite/Vitest, dan mitigasinya.
-- [../PRD.md](../PRD.md): spesifikasi kebutuhan produk fullstack lintas layanan.
-- [../express-user-management/README.md](../express-user-management/README.md): dokumentasi layanan backend API.
+Skrip lain tersedia di [package.json](./package.json): `npm run lint:fix`, `npm run format:fix`, dan `npm test`. Berkas Markdown dikecualikan dari pemeriksaan format melalui [.prettierignore](./.prettierignore).
