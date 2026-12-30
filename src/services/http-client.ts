@@ -23,6 +23,9 @@ type UnauthorizedHandler = () => void;
 const NO_RETRY_AUTH_PATHS = new Set(['/auth/login', '/auth/refresh', '/auth/logout']);
 const DEFAULT_EXPORT_FILENAME = 'users-export.csv';
 
+const REFRESH_LOCK_NAME = 'user-management:refresh-session';
+const REFRESH_TIMEOUT_MS = 15_000;
+
 let refreshInFlight: Promise<AuthSession> | null = null;
 let sessionUpdater: SessionUpdater | null = null;
 let unauthorizedHandler: UnauthorizedHandler | null = null;
@@ -191,7 +194,8 @@ function buildRequestInit(options: HttpRequestOptions, includeAuth: boolean): Re
 async function executeRefresh(): Promise<AuthSession> {
   const response = await fetch(buildApiUrl('/auth/refresh'), {
     method: 'POST',
-    credentials: 'include'
+    credentials: 'include',
+    signal: AbortSignal.timeout(REFRESH_TIMEOUT_MS)
   });
 
   if (!response.ok) {
@@ -209,12 +213,20 @@ async function executeRefresh(): Promise<AuthSession> {
   return payload.data;
 }
 
+async function executeRefreshWithTabLock(): Promise<AuthSession> {
+  const locks = navigator.locks as LockManager | undefined;
+  if (!locks) {
+    return executeRefresh();
+  }
+  return locks.request(REFRESH_LOCK_NAME, executeRefresh);
+}
+
 export async function refreshAccessTokenMutex(): Promise<AuthSession> {
   if (refreshInFlight) {
     return refreshInFlight;
   }
 
-  refreshInFlight = executeRefresh().finally(() => {
+  refreshInFlight = executeRefreshWithTabLock().finally(() => {
     refreshInFlight = null;
   });
 

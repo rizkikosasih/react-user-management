@@ -349,6 +349,89 @@ describe('http-client request behavior and single-flight refresh', () => {
   });
 });
 
+describe('cross-tab refresh lock', () => {
+  function createSharedLocks() {
+    let tail: Promise<unknown> = Promise.resolve();
+    return {
+      request: vi.fn((_name: string, task: () => Promise<unknown>) => {
+        const run = tail.then(task, task);
+        tail = run.catch(() => undefined);
+        return run;
+      })
+    };
+  }
+
+  function createRotatingServer() {
+    let activeToken = 1;
+    let browserCookie = 1;
+    return vi.fn<typeof fetch>(async () => {
+      const sentToken = browserCookie;
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      if (sentToken !== activeToken) {
+        return createJsonResponse(401, { message: 'Unauthorized' });
+      }
+      activeToken += 1;
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      browserCookie = activeToken;
+      return createJsonResponse(200, { data: sampleSession });
+    });
+  }
+
+  async function openTab() {
+    vi.resetModules();
+    return import('../../src/services/http-client');
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(navigator, 'locks');
+  });
+
+  it('serializes refresh across tabs so every tab sends the newest cookie', async () => {
+    const locks = createSharedLocks();
+    Object.defineProperty(navigator, 'locks', { configurable: true, value: locks });
+    const server = createRotatingServer();
+    vi.stubGlobal('fetch', server);
+
+    const firstTab = await openTab();
+    const secondTab = await openTab();
+    const results = await Promise.allSettled([
+      firstTab.refreshAccessTokenMutex(),
+      secondTab.refreshAccessTokenMutex()
+    ]);
+
+    expect(results.map((result) => result.status)).toEqual(['fulfilled', 'fulfilled']);
+    expect(server).toHaveBeenCalledTimes(2);
+    expect(locks.request).toHaveBeenCalledTimes(2);
+  });
+
+  it('releases the lock after a failed refresh', async () => {
+    Object.defineProperty(navigator, 'locks', { configurable: true, value: createSharedLocks() });
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn<typeof fetch>()
+        .mockRejectedValueOnce(new TypeError('network down'))
+        .mockResolvedValueOnce(createJsonResponse(200, { data: sampleSession }))
+    );
+
+    const tab = await openTab();
+    await expect(tab.refreshAccessTokenMutex()).rejects.toThrow('network down');
+    await expect(tab.refreshAccessTokenMutex()).resolves.toMatchObject({
+      token: sampleSession.token
+    });
+  });
+
+  it('still refreshes when the browser has no Web Locks support', async () => {
+    vi.stubGlobal('fetch', createRotatingServer());
+
+    const tab = await openTab();
+    await expect(tab.refreshAccessTokenMutex()).resolves.toMatchObject({
+      token: sampleSession.token
+    });
+  });
+});
+
 describe('user.service API methods', () => {
   const fetchMock = vi.fn<typeof fetch>();
 
